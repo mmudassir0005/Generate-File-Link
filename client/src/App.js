@@ -14,6 +14,11 @@ function App() {
         data.append("file",file);
 
         let response= await uploadFile(data);
+        if (!response || !response.path) {
+          console.error('Upload failed or returned no path', response);
+          setResult('');
+          return;
+        }
         setResult(response.path);
       }
     }
@@ -28,10 +33,9 @@ function App() {
     <div className="App">
       <div className="wrapper">
         <h1>Share File through Link</h1>
-        <p>Sharing file</p>
         <button onClick={()=>uploadClick()}>Click here</button>
         <input type='file' ref={fileRef} style={{display:'none'}} onChange={(e)=>fileState(e.target.files[0])}/>
-        <a href={result} target='__blank'>{result}</a>
+        <a className='link' href={result} target='__blank'>{result}</a>
       </div>
     </div>
   );
